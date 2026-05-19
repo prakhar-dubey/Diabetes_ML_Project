@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AI Diabetes Prediction System
+    </title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <div class="brand">
+
+                <h1>
+                    🩺 AI Diabetes Prediction System
+                </h1>
+
+                <p>
+                    Intelligent healthcare platform powered by
+                    Machine Learning for diabetes prediction,
+                    HbA1c analysis and patient risk assessment.
+                </p>
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <div class="info-card">
+
+                <h3>
+                    Diabetes Classification
+                </h3>
+
+                <p>
+                    Predicts whether a patient is diabetic
+                    or non-diabetic using health indicators.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+                    HbA1c Regression Prediction
+                </h3>
+
+                <p>
+                    Estimates HbA1c level using regression
+                    algorithms and patient health data.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+                    Smart Healthcare Analytics
+                </h3>
+
+                <p>
+                    Uses feature engineering and ML models
+                    to generate intelligent health insights.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+                    AI Powered Medical Dashboard
+                </h3>
+
+                <p>
+                    Modern healthcare prediction dashboard
+                    with interactive analysis and results.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+            <br>
+            <h2>
+                Patient Health Form
+            </h2>
+            <br>
+            <p class="subtitle">
+                Fill all patient details carefully to generate
+                accurate machine learning predictions.
+            </p>
+            <br>
+            <form action="/predict"
+            method="POST">
+
+                <div class="grid">
+
+                    <!-- AGE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Age
+                        </label>
+
+                        <input
+                        type="number"
+                        name="age"
+                        placeholder="Example: 25"
+                        required>
+
+                        <small>
+                            Enter patient age in years.
+                        </small>
+
+                    </div>
+                    <br>
+                    <!-- BMI -->
+
+                    <div class="form-group">
+
+                        <label>
+                            BMI
+                        </label>
+
+                        <input
+                        type="number"
+                        step="0.1"
+                        name="bmi"
+                        placeholder="Example: 24.5"
+                        required>
+
+                        <small>
+                            Normal BMI range: 18.5 - 24.9
+                        </small>
+
+                    </div>
+
+                    
+<br>
+                    <!-- BLOOD GLUCOSE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Blood Glucose Level
+                        </label>
+
+                        <input
+                        type="number"
+                        name="blood_glucose_level"
+                        placeholder="Example: 120"
+                        required>
+
+                        <small>
+                            Typical range: 70 - 200
+                        </small>
+
+                    </div>
+                    <br>
+                    <!-- HBA1C -->
+
+                    <div class="form-group">
+
+                        <label>
+                            HbA1c Level
+                        </label>
+
+                        <input
+                        type="number"
+                        step="0.1"
+                        name="hba1c_level"
+                        placeholder="Example: 5.8"
+                        required>
+
+                        <small>
+                            Normal HbA1c: 4.0 - 5.6
+                        </small>
+
+                    </div>
+                    <br>
+                    <!-- GENDER -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Gender
+                        </label>
+
+                        <select
+                        name="gender"
+                        required>
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="0">
+                                Female
+                            </option>
+
+                            <option value="1">
+                                Male
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <br>
+                    <!-- HYPERTENSION -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Hypertension
+                        </label>
+
+                        <select
+                        name="hypertension"
+                        required>
+
+                            <option value="">
+                                Select Option
+                            </option>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <br>
+                    <!-- HEART DISEASE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Heart Disease
+                        </label>
+
+                        <select
+                        name="heart_disease"
+                        required>
+
+                            <option value="">
+                                Select Option
+                            </option>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <br>
+                    <!-- SMOKING -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Smoking History
+                        </label>
+
+                        <select
+                        name="smoking_history"
+                        required>
+
+                            <option value="">
+                                Select Smoking History
+                            </option>
+
+                            <option value="0">
+                                Never Smoked
+                            </option>
+
+                            <option value="1">
+                                Former Smoker
+                            </option>
+
+                            <option value="2">
+                                Current Smoker
+                            </option>
+
+                            <option value="3">
+                                Not Current
+                            </option>
+
+                            <option value="4">
+                                Ever Smoked
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+                <br>
+                <!-- BUTTON -->
+
+                <button type="submit">
+
+                    Predict Health Status
+
+                </button>
+
+            </form>
+
+            <!-- RESULTS -->
+
+            {% if show_result %}
+
+            <div class="result-box">
+
+                <h3>
+                    Prediction Results
+                </h3>
+
+                <div class="result-item">
+
+                    <span>
+                        Diabetes Status
+                    </span>
+
+                    <span
+                    style="color: {{ risk_color }};">
+
+                        {{ diabetes_result }}
+
+                    </span>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span>
+                        Predicted HbA1c
+                    </span>
+
+                    <span>
+
+                        {{ hba1c_result }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
